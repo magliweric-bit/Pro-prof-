@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mon Prof — Bulletins scolaires</title>
+<style>
+:root{--c:#1f6b4a;--l:#e8f3ec;--a:#c9a227}
+*{box-sizing:border-box}
+body{margin:0;font:15px Georgia,'Times New Roman',serif;background:#f3f1ea;color:#1d2b24}
+header{background:var(--c);color:#fff;padding:16px;text-align:center;border-bottom:4px solid var(--a)}
+header h1{margin:0;font-size:24px;letter-spacing:1px}header p{margin:4px 0 0;font-size:13px;opacity:.9}
+nav{display:flex;overflow-x:auto;background:#fff;position:sticky;top:0;z-index:5;box-shadow:0 1px 4px #0002}
+nav button{flex:1;min-width:92px;padding:12px 8px;border:0;background:none;font:600 14px Georgia,serif;color:#666;border-bottom:3px solid transparent;cursor:pointer}
+nav button.on{color:var(--c);border-color:var(--a)}
+main{max-width:980px;margin:auto;padding:14px}
+.card{background:#fff;border:1px solid #ddd8c8;border-radius:6px;padding:14px;margin-bottom:14px}
+h2{margin:0 0 10px;font-size:18px;color:var(--c)}
+label{display:block;font-size:12px;font-weight:700;margin:8px 0 3px}
+input,select,textarea{width:100%;padding:9px;border:1px solid #c9c4b3;border-radius:4px;font:inherit}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:0 12px}
+.r{display:flex;gap:8px;flex-wrap:wrap;align-items:end}.r>*{flex:1;min-width:120px}
+button.b{background:var(--c);color:#fff;border:0;border-radius:4px;padding:10px 14px;font:700 14px Georgia,serif;cursor:pointer}
+button.o{background:var(--a);color:#222}button.x{background:#b3402f;padding:6px 10px}
+table.l{width:100%;border-collapse:collapse}.l td,.l th{padding:6px;border-bottom:1px solid #e6e2d4;text-align:left}
+.l input{padding:6px}.n{max-width:72px;text-align:center}.sc{overflow-x:auto}
+footer{text-align:center;padding:18px;font-size:13px;color:#555}
+.ok{color:var(--c);font-weight:700;margin-top:8px}
+/* Bulletin */
+.pg{background:#fff;border:2px solid var(--c);padding:10px;margin:0 auto 14px;max-width:1060px;font:11px Arial,sans-serif;color:#111;overflow-x:auto}
+.hd{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center}
+.hd img{height:62px}.hd .rt{text-align:right}
+.tl{display:flex;justify-content:space-between;align-items:center;margin:8px 0}
+.tl h3{margin:0;font-size:19px;color:var(--c);letter-spacing:1px}
+.tl span{background:var(--c);color:#fff;padding:3px 10px;font-weight:700}
+.bt{width:100%;min-width:780px;border-collapse:collapse;text-align:center}
+.bt td,.bt th{border:1px solid var(--c);padding:3px 2px}
+.bt th{background:var(--l);color:var(--c)}.bt td.m{text-align:left}
+.bt tr.tt td{background:var(--l);font-weight:700}
+.bb{display:grid;grid-template-columns:1fr 1fr 1fr;min-width:780px;border:1px solid var(--c);border-top:0}
+.bb>div{padding:6px;border-right:1px solid var(--c);line-height:1.9}.bb>div:last-child{border:0}
+.m1{--c:#1f6b4a;--l:#e8f3ec;--a:#c9a227}.m2{--c:#8a1f3d;--l:#f8e9ee;--a:#d4a017}.m3{--c:#5b3a8c;--l:#efe9f7;--a:#e0a82e}.m4{--c:#c2561a;--l:#fdeee3;--a:#2f6f4f}.m5{--c:#6b4a2b;--l:#f1e7d2;--a:#2f7d5a}
+.m6{--c:#b0457a;--l:#fbeaf2;--a:#3a7d5c}.m7{--c:#0f766e;--l:#e3f4f2;--a:#0f766e}.m8{--c:#222;--l:#f3ecd2;--a:#b8912f}.m9{--c:#006a4e;--l:#fff6cc;--a:#d21034}.m10{--c:#0f766e;--l:#ece7fb;--a:#7c3aed}
+.pg.m2 .hd{background:var(--c);padding:8px;border-radius:6px}.pg.m2 .hd *{color:#fff!important}
+.pg.m3{border-radius:14px;border-width:3px}.pg.m3 .bt td,.pg.m3 .bt th{border:0;border-bottom:1px solid #ddd}.pg.m3 .bt th{background:var(--c);color:#fff}.pg.m3 .bt tr:nth-child(even) td{background:color-mix(in srgb,var(--l) 70%,transparent)}
+.pg.m4{border:5px double var(--c);font-family:Georgia,serif}.pg.m4 .bt th{background:var(--c);color:#fff}
+.pg.m5{background-color:#fbf6ea!important;font-family:Georgia,serif;border-style:dashed}.pg.m5 .bt td,.pg.m5 .bt th{border-style:dashed}
+.pg.m6{background-color:#f9d9e6!important}.pg.m6 .bt th{background:rgba(255,255,255,.6)}
+.pg.m7{border:0;border-left:10px solid var(--c)}.pg.m7 .bt td,.pg.m7 .bt th{border:0;border-bottom:1px solid var(--c)}.pg.m7 .bt th{background:none;text-transform:uppercase;font-size:9px}.pg.m7 .tl h3{font-weight:300;letter-spacing:4px}
+.pg.m8{border-color:var(--a)}.pg.m8 .bt th{background:#222;color:var(--a)}.pg.m8 .tl span{background:var(--a);color:#111}.pg.m8 .bt td,.pg.m8 .bt th{border-color:#bbb}
+.pg.m9::before{content:"";display:block;height:9px;margin:-10px -10px 8px;background:linear-gradient(90deg,#006a4e 33%,#ffce00 33% 66%,#d21034 66%);flex:none}
+.pg.m10 .hd{background:linear-gradient(90deg,var(--c),var(--a));padding:8px;border-radius:8px}.pg.m10 .hd *{color:#fff!important}.pg.m10{border-radius:10px}
+.md{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:10px}
+.mk{position:relative;height:96px;border:2px solid var(--c);background:#fff;padding:5px;cursor:pointer;border-radius:4px}.mk i{display:block;height:16px;background:var(--c);margin-bottom:5px}.mk b{display:block;height:6px;background:var(--l);margin:4px 0}
+.mk span{position:absolute;bottom:3px;left:5px;font:700 11px Arial,sans-serif;color:#333}.mk.m5{background:#fbf6ea}.mk.m6{background:#f9d9e6}.mk.sel{box-shadow:0 0 0 3px #1d2b24}
+.tw{overflow-x:auto}
+.cap .pg{margin:0;max-width:none;overflow:hidden;box-shadow:none}.cap .pg.bl{height:100%;display:flex;flex-direction:column;font-size:var(--fs,12px)}.cap .pg.bl .tw{flex:1;min-height:0;overflow:visible}.cap .pg.bl .bt{height:100%;min-width:0}.cap .bb{min-width:0;flex:none}.cap .pg.bl .bb>div{line-height:1.6}.cap .pg:not(.bl){font-size:12px}
+@page{size:A4 landscape;margin:8mm}
+#pr{display:none;position:fixed;inset:0;background:#bbb;overflow:auto;z-index:50;padding:8px}
+.tb{position:sticky;top:0;display:flex;gap:8px;padding:6px;justify-content:center;z-index:2}
+@media print{html,body{background:#fff!important;height:auto;margin:0}header,nav,main,footer{display:none!important}#pr{position:static;background:#fff;padding:0;overflow:visible}.tb{display:none!important}
+.pg{margin:0;max-width:none;overflow:visible;box-shadow:none;page-break-after:always;font-size:12px}.pg:last-child{page-break-after:auto}
+.pg .bt,.pg .bb{min-width:0}.pg.bl{height:190mm;display:flex;flex-direction:column}.pg.bl .tw{flex:1;min-height:0;overflow:visible}.pg.bl .bt{height:100%}.pg.bl .bb{flex:none}tr{page-break-inside:avoid}
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style></head><body>
+<header><h1>Mon Prof</h1><p>Gérez vos élèves, saisissez les notes et éditez des bulletins prêts à imprimer</p></header>
+<nav><button onclick="go(0)">1. Établissement</button><button onclick="go(1)">2. Élèves</button><button onclick="go(2)">3. Matières</button><button onclick="go(3)">4. Notes</button><button onclick="go(4)">5. Modèle et PDF</button></nav>
+<main id="v"></main>
+<footer>Mon Prof · Contact : <a href="tel:+22893808038">+228 93808038</a></footer>
+<div id="pr"><div class="tb"><button class="b" onclick="window.print()">🖨 Imprimer</button><button class="b o" id="dlb" onclick="dl()">⬇ Télécharger le PDF</button><button class="b x" onclick="$('#pr').style.display='none'">Fermer</button></div><div id="pb"></div></div>
+<script>
+const $=s=>document.querySelector(s),K='monprof_v1',J=a=>a.join('');
+let S=JSON.parse(localStorage.getItem(K)||'null')||{sc:{bar:20,theme:'v',trim:'1er Trimestre'},st:[],su:[],no:{}};
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){alert('Stockage plein : utilisez un logo plus léger.')}};
+const uid=()=>Math.random().toString(36).slice(2,8);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TH={v:['Vert et or','#1f6b4a','#e8f3ec','#c9a227'],b:['Bordeaux','#8a1f3d','#f8e9ee','#d4a017'],p:['Violet','#5b3a8c','#efe9f7','#e0a82e'],o:['Orange','#c2561a','#fdeee3','#2f6f4f'],m:['Brun','#6b4a2b','#f3ece3','#2f7d5a'],r:['Rose','#b0457a','#fbeaf2','#3a7d5c']};
+const th=()=>{};const MD=[['m1','B1 Classique'],['m2','B2 Bordeaux'],['m3','B3 Moderne'],['m4','B4 Cadre'],['m5','B5 Papier'],['m6','B6 Rose'],['m7','B7 Minimal'],['m8','B8 Noir et or'],['m9','B9 Togo'],['m10','B10 Dégradé']];
+const FM={a4l:['A4 paysage','A4 landscape',193,12],a4p:['A4 portrait','A4 portrait',280,10],a5l:['A5 paysage','A5 landscape',131,9],a5p:['A5 portrait','A5 portrait',193,8]};
+function setFmt(){const m=FM[S.sc.fmt||'a4l'];let e=$('#pgst');if(!e){e=document.createElement('style');e.id='pgst';document.head.appendChild(e)}e.textContent=`@page{size:${m[1]};margin:0}@media print{.pg{margin:8mm}.pg.bl{height:${m[2]}mm;overflow:hidden;font-size:var(--fs,${m[3]}px)}.pg:not(.bl){font-size:${m[3]}px}.pg.bl .bb>div{line-height:1.6}}`}
+let T0=0,cs='',LAST='';
+const go=i=>{T0=i;render()};
+function render(){document.querySelectorAll('nav button').forEach((b,i)=>b.classList.toggle('on',i==T0));th();$('#v').innerHTML=[vE,vS,vM,vN,vB][T0]()+`<div class=r style="margin-top:6px">${T0?`<button class=b onclick="go(${T0-1})">← Précédent</button>`:''}${T0<4?`<button class="b o" onclick="go(${T0+1});scrollTo(0,0)">Suivant →</button>`:''}</div>`}
+/* calculs */
+const num=v=>v===''||v==null||isNaN(v)?null:+v;
+const avg=a=>{a=a.filter(x=>x!=null);return a.length?a.reduce((x,y)=>x+y,0)/a.length:null};
+const f=x=>x==null?'':(Math.round(x*100)/100).toString().replace('.',',');
+const rg=r=>r==null?'':r==1?'1er':r+'e';
+const appr=m=>{if(m==null)return'';const p=m/S.sc.bar*20;return p>=16?'Excellent':p>=14?'Très bien':p>=12?'Bien':p>=10?'Assez bien':p>=8?'Passable':'Insuffisant'};
+function calc(){const R={};
+S.st.forEach(s=>{let tot=0,co=0,d={};S.su.forEach(u=>{const n=(S.no[u.id]||{})[s.id]||[],cl=avg(n.slice(0,3).map(num)),cp=num(n[3]),mt=cl!=null&&cp!=null?(cl+cp)/2:(cl??cp);d[u.id]={n,cl,cp,mt};if(mt!=null){tot+=mt*u.coef;co+=+u.coef}});R[s.id]={d,tot,co,moy:co?tot/co:null}});
+S.su.forEach(u=>{const v=S.st.map(s=>R[s.id].d[u.id].mt);S.st.forEach(s=>{const x=R[s.id].d[u.id];x.rg=x.mt==null?null:1+v.filter(z=>z!=null&&z>x.mt+1e-9).length})});
+const mv=S.st.map(s=>R[s.id].moy);S.st.forEach(s=>{const m=R[s.id].moy;R[s.id].rg=m==null?null:1+mv.filter(z=>z!=null&&z>m+1e-9).length});return R}
+/* vues */
+const vE=()=>{const c=S.sc,F=[['name',"Nom de l'établissement"],['cycle',"Cycle (ex. Cycle d'observation)"],['devise','Devise (facultatif)'],['classe','Classe'],['an','Année scolaire'],['ens','Chargé de classe (enseignant)'],['ct',"Contact de l'établissement (facultatif)"]];
+return `<div class=card><h2>Établissement</h2><div class=g>${J(F.map(([k,l])=>`<div><label>${l}</label><input value="${esc(c[k])}" oninput="S.sc.${k}=this.value;save()"></div>`))}
+<div><label>Trimestre</label><select onchange="S.sc.trim=this.value;save()">${J(['1er Trimestre','2e Trimestre','3e Trimestre'].map(t=>`<option ${c.trim==t?'selected':''}>${t}</option>`))}</select></div>
+<div><label>Barème des notes (sur…)</label><input type=number min=1 value="${c.bar}" oninput="S.sc.bar=+this.value||20;save()"></div>
+
+<div><label>Logo (facultatif)</label><input type=file accept="image/*" onchange="logo(this)"></div></div>
+${c.logo?`<p><img src="${c.logo}" height=50> <button class="b x" onclick="delete S.sc.logo;save();render()">Retirer le logo</button></p>`:''}</div>`};
+const vS=()=>`<div class=card><h2>Ajouter un élève</h2><div class=r><div><label>Nom et prénoms</label><input id=sn></div><div><label>Sexe</label><select id=sx><option>M<option>F</select></div><button class=b onclick=addS()>Ajouter</button></div>
+<label>Ou coller une liste (un élève par ligne)</label><textarea id=bl rows=3></textarea><button class="b o" style="margin-top:8px" onclick=bulk()>Importer la liste</button></div>
+<div class=card><h2>Élèves (${S.st.length})</h2><div class=sc><table class=l>${J(S.st.map((s,i)=>`<tr><td>${i+1}<td>${esc(s.name)}<td>${s.sx}<td><button class="b x" onclick="del('st',${i})">×</button></tr>`))}</table></div></div>`;
+const vM=()=>`<div class=card><h2>Ajouter une matière</h2><div class=r><div><label>Matière</label><input id=mn></div><div><label>Coef.</label><input id=mc type=number value=1 min=0 step=any></div><div><label>Professeur (facultatif)</label><input id=mp></div><button class=b onclick=addM()>Ajouter</button></div>
+<button class="b o" style="margin-top:10px" onclick=std()>Charger les matières du bulletin type (16)</button></div>
+<div class=card><h2>Matières (${S.su.length})</h2><div class=sc><table class=l><tr><th>Matière<th>Coef.<th>Professeur<th></tr>${J(S.su.map((u,i)=>`<tr><td>${esc(u.name)}<td><input class=n type=number step=any value="${u.coef}" oninput="S.su[${i}].coef=+this.value||0;save()"><td><input value="${esc(u.prof)}" oninput="S.su[${i}].prof=this.value;save()"><td><button class="b x" onclick="del('su',${i})">×</button></tr>`))}</table></div></div>`;
+const vN=()=>{if(!S.su.length||!S.st.length)return`<div class=card>Ajoutez d'abord des élèves et des matières.</div>`;
+if(!S.su.find(u=>u.id==cs))cs=S.su[0].id;const N=S.no[cs]||{};
+return `<div class=card><h2>Saisie des notes</h2><label>Matière</label><select onchange="cs=this.value;render()">${J(S.su.map(x=>`<option value=${x.id} ${x.id==cs?'selected':''}>${esc(x.name)} (coef ${x.coef})</option>`))}</select>
+<p style="font-size:12px">Notes sur ${S.sc.bar}. Les notes 1 à 3 donnent la moyenne de classe ; la 4ᵉ est la composition.</p>
+<div class=sc><table class=l><tr><th>Élève<th>1ʳᵉ<th>2ᵉ<th>3ᵉ<th>4ᵉ</tr>${J(S.st.map(s=>`<tr><td>${esc(s.name)}${J([0,1,2,3].map(i=>`<td><input class=n type=number step=any min=0 max=${S.sc.bar} data-s=${s.id} data-i=${i} value="${(N[s.id]||[])[i]??''}">`))}</tr>`))}</table></div>
+<button class=b style="margin-top:12px;width:100%" onclick=valid()>✓ Valider les notes</button><div id=msg class=ok></div></div>`};
+const vB=()=>`<div class=card><h2>Choisissez le modèle du bulletin</h2><div class=md>${J(MD.map(([k,n])=>`<div class="mk ${k} ${(S.sc.model||'m1')==k?'sel':''}" onclick="S.sc.model='${k}';save();render()"><i></i><b></b><b></b><b></b><span>${n}</span></div>`))}</div><h2 style="margin-top:16px">Bulletins et classement</h2><label>Élève</label><select id=bs>${J(S.st.map(s=>`<option value=${s.id}>${esc(s.name)}`))}</select>
+<label>Format d'impression</label><select onchange="S.sc.fmt=this.value;save();setFmt()">${J(Object.entries(FM).map(([k,m])=>`<option value=${k} ${(S.sc.fmt||'a4l')==k?'selected':''}>${m[0]}`))}</select><div class=r style="margin-top:10px"><button class=b onclick=show(1)>Bulletin de l'élève</button><button class="b o" onclick=show(2)>Tous les bulletins</button><button class=b onclick=show(3)>Classement général</button></div></div>`;
+/* actions */
+function addS(){const n=$('#sn').value.trim();if(!n)return;S.st.push({id:uid(),name:n,sx:$('#sx').value});save();render()}
+function bulk(){$('#bl').value.split('\n').map(x=>x.trim()).filter(Boolean).forEach(n=>S.st.push({id:uid(),name:n,sx:''}));save();render()}
+function addM(){const n=$('#mn').value.trim();if(!n)return;S.su.push({id:uid(),name:n,coef:+$('#mc').value||1,prof:$('#mp').value.trim()});save();render()}
+function std(){['Comp. Française','Dictée et Questions','Lecture exp. - Récit','Histoire-Géo','Anglais','SVT','Sciences Phys.','Technologie','Mathématiques','ECM','Educ. Phys. Sport','Langue Nationale','Informatique','Dessin','Ens. Ménager','Agriculture'].forEach(n=>{if(!S.su.find(u=>u.name==n))S.su.push({id:uid(),name:n,coef:1,prof:''})});save();render()}
+function del(k,i){if(!confirm('Supprimer ?'))return;const id=S[k][i].id;S[k].splice(i,1);if(k=='su')delete S.no[id];else Object.values(S.no).forEach(m=>delete m[id]);save();render()}
+function valid(){const N=S.no[cs]=S.no[cs]||{};let bad=0;document.querySelectorAll('.n[data-s]').forEach(e=>{const s=e.dataset.s,i=+e.dataset.i;N[s]=N[s]||['','','',''];let v=e.value.trim();if(v!==''){v=+v;if(isNaN(v)||v<0||v>S.sc.bar){bad++;e.style.borderColor='red';return}}e.style.borderColor='';N[s][i]=v});save();$('#msg').textContent=bad?bad+' note(s) invalide(s) non enregistrée(s)':'✓ Notes enregistrées'}
+function logo(i){const fl=i.files[0];if(!fl)return;const r=new FileReader;r.onload=()=>{const im=new Image;im.onload=()=>{const k=Math.min(1,500/im.height),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);S.sc.logo=c.toDataURL('image/png');save();render()};im.src=r.result};r.readAsDataURL(fl)}
+/* documents */
+const wm=()=>{const t=esc((S.sc.name||'Mon Prof').toUpperCase()),svg=`<svg xmlns="http://www.w3.org/2000/svg" width="300" height="150"><text x="150" y="75" text-anchor="middle" transform="rotate(-25 150 75)" font-family="Arial" font-size="15" font-weight="bold" fill="#000" fill-opacity=".06">${t}</text></svg>`,u=x=>`url('data:image/svg+xml,${encodeURIComponent(x)}')`;
+const lg=S.sc.logo?`<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="100" height="100" viewBox="0 0 100 100"><image xlink:href="${S.sc.logo}" width="100" height="100" preserveAspectRatio="xMidYMid meet" opacity=".09"/></svg>`:'';
+return `background-color:#fff;background-image:${lg?u(lg)+',':''}${u(svg)};background-repeat:${lg?'no-repeat,':''}repeat;background-position:${lg?'center,':''}0 0;background-size:${lg?'72% 72%,':''}300px 150px`};
+const head=()=>{const c=S.sc;return `<div class=hd><div><b style="font-size:14px;color:var(--c)">${esc(c.name)}</b><br>${esc(c.ct)}</div><div style="text-align:center">${c.logo?`<img src="${c.logo}"><br>`:''}<i>${esc(c.devise)}</i></div><div class=rt><b>RÉPUBLIQUE TOGOLAISE</b><br>Travail – Liberté – Patrie<br>Classe : <b>${esc(c.classe)}</b> · Effectif : <b>${S.st.length}</b><br>${esc(c.trim)} · ${esc(c.an)}</div></div>`};
+function bul(s,i,R){const r=R[s.id],c=S.sc,fs=Math.max(6,FM[c.fmt||'a4l'][3]*Math.min(1,16/Math.max(S.su.length,1)));
+const rows=J(S.su.map(u=>{const x=r.d[u.id];return `<tr><td class=m>${esc(u.name)}<td>${u.coef}${J([0,1,2,3].map(k=>`<td>${f(num(x.n[k]))}`))}<td>${f(x.cl)}<td>${f(x.cp)}<td><b>${f(x.mt)}</b><td>${rg(x.rg)}<td class=m>${appr(x.mt)}<td class=m>${esc(u.prof)}<td style="min-width:60px"></tr>`}));
+return `<div class="pg bl ${S.sc.model||'m1'}" style="${wm()};--fs:${fs}px">${head()}<div class=tl><span>${esc(c.cycle||'')}</span><h3>BULLETIN DE NOTES</h3><b>N° d'ordre : ${i+1}</b></div>
+<p style="margin:4px 0 6px">Nom de l'élève : <b>${esc(s.name)}</b> &nbsp; Sexe : <b>${s.sx}</b></p>
+<div class=tw><table class=bt><tr><th rowspan=2>MATIÈRES<th rowspan=2>Coef.<th>1ʳᵉ Note<th>2ᵉ Note<th>3ᵉ Note<th>4ᵉ Note<th colspan=2>Moyennes<th rowspan=2>Moy. Tri.<th rowspan=2>Rang<th rowspan=2>Appréciations des professeurs<th rowspan=2>Nom des professeurs<th rowspan=2>Signatures</tr><tr><th colspan=4><th>Classe<th>Compo</tr>${rows}
+<tr class=tt><td class=m>TOTAL DES POINTS<td>${r.co}<td colspan=6><td>${f(r.tot)}<td>${rg(r.rg)}<td colspan=3></tr></table></div>
+<div class=bb><div>Moyenne du trimestre : <b>${f(r.moy)} / ${c.bar}</b><br>Rang : <b>${rg(r.rg)}</b> sur ${S.st.length}<br>Nombre de retards : ......<br>Nombre d'absences : ......<br><b>Signature et nom du Professeur titulaire</b><br>${esc(c.ens)}</div>
+<div><b>Décision et observation du conseil des professeurs</b><br>☐ Tableau d'honneur &nbsp; ☐ Félicitations<br>☐ Encouragements &nbsp; ☐ Avertissement &nbsp; ☐ Blâme<br>Décision de fin d'année : ☐ Passe en ........ ☐ Redouble la ........ ☐ Exclu(e)</div>
+<div><b>Observation du Chef de l'Établissement</b><br>...........................................<br>...........................................<br><br><b>Le Chef de l'Établissement</b></div></div></div>`}
+function clas(R){const L=S.st.map(s=>({s,r:R[s.id]})).sort((a,b)=>(a.r.rg??1e9)-(b.r.rg??1e9));
+return `<div class="pg ${S.sc.model||'m1'}" style="${wm()}">${head()}<div class=tl><h3>CLASSEMENT GÉNÉRAL</h3><b>Chargé de classe : ${esc(S.sc.ens)}</b></div><table class=bt style="min-width:0"><tr><th>Rang<th>Nom et prénoms<th>Sexe<th>Total des points<th>Moyenne /${S.sc.bar}<th>Appréciation</tr>${J(L.map(({s,r})=>`<tr><td>${rg(r.rg)}<td class=m>${esc(s.name)}<td>${s.sx}<td>${f(r.tot)}<td><b>${f(r.moy)}</b><td>${appr(r.moy)}</tr>`))}</table></div>`}
+function show(k){setFmt();if(!S.st.length||!S.su.length)return alert("Ajoutez d'abord des élèves et des matières.");th();const R=calc();let h;
+if(k==1){const id=$('#bs').value,i=S.st.findIndex(s=>s.id==id);h=bul(S.st[i],i,R)}else if(k==2)h=J(S.st.map((s,i)=>bul(s,i,R)));else h=clas(R);
+LAST=(['','Bulletin-'+(S.st.find(s=>s.id==$('#bs').value)||{}).name,'Bulletins-'+S.sc.classe,'Classement-'+S.sc.classe][k]||'bulletin').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\w-]+/g,'_');$('#pb').innerHTML=h;$('#pr').style.display='block'}
+const FD={a4l:[297,210,'a4','l'],a4p:[210,297,'a4','p'],a5l:[210,148,'a5','l'],a5p:[148,210,'a5','p']};
+const ld=u=>new Promise((ok,ko)=>{const e=document.createElement('script');e.src=u;e.onload=ok;e.onerror=ko;document.head.appendChild(e)});
+async function dl(){const b=$('#dlb'),t=b.textContent;b.disabled=true;b.textContent='Création du PDF…';
+try{if(!window.html2canvas)await ld('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');if(!window.jspdf)await ld('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
+const [W,H,fo,o]=FD[S.sc.fmt||'a4l'],pdf=new window.jspdf.jsPDF({orientation:o,unit:'mm',format:fo});let first=true;
+for(const pg of [...document.querySelectorAll('#pb .pg')]){const st=document.createElement('div');st.className='cap';st.style.cssText=`position:fixed;left:-99999px;top:0;width:${W}mm;padding:8mm;box-sizing:border-box;background:#fff;${pg.classList.contains('bl')?'height:'+H+'mm':''}`;st.appendChild(pg.cloneNode(true));document.body.appendChild(st);
+const cv=await html2canvas(st,{scale:2,backgroundColor:'#fff'});document.body.removeChild(st);const ph=Math.round(cv.width*H/W);
+for(let y=0;y<cv.height;y+=ph){const sc=document.createElement('canvas');sc.width=cv.width;sc.height=ph;const x=sc.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,sc.width,ph);x.drawImage(cv,0,y,cv.width,Math.min(ph,cv.height-y),0,0,cv.width,Math.min(ph,cv.height-y));if(!first)pdf.addPage();first=false;pdf.addImage(sc.toDataURL('image/jpeg',.95),'JPEG',0,0,W,H)}}
+pdf.save((LAST||'bulletin')+'.pdf')}catch(e){alert("Téléchargement impossible (connexion internet nécessaire). Utilisez « Imprimer » puis « Enregistrer en PDF ».")}
+b.disabled=false;b.textContent=t}
+render();
+</script></body></html>
