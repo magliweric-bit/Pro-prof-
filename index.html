@@ -1,151 +1,202 @@
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mon Prof — Bulletins scolaires</title>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mon Prof – Bulletins scolaires</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <style>
-:root{--c:#1f6b4a;--l:#e8f3ec;--a:#c9a227}
-*{box-sizing:border-box}
-body{margin:0;font:15px Georgia,'Times New Roman',serif;background:#f3f1ea;color:#1d2b24}
-header{background:var(--c);color:#fff;padding:16px;text-align:center;border-bottom:4px solid var(--a)}
-header h1{margin:0;font-size:24px;letter-spacing:1px}header p{margin:4px 0 0;font-size:13px;opacity:.9}
-nav{display:flex;overflow-x:auto;background:#fff;position:sticky;top:0;z-index:5;box-shadow:0 1px 4px #0002}
-nav button{flex:1;min-width:92px;padding:12px 8px;border:0;background:none;font:600 14px Georgia,serif;color:#666;border-bottom:3px solid transparent;cursor:pointer}
-nav button.on{color:var(--c);border-color:var(--a)}
-main{max-width:980px;margin:auto;padding:14px}
-.card{background:#fff;border:1px solid #ddd8c8;border-radius:6px;padding:14px;margin-bottom:14px}
-h2{margin:0 0 10px;font-size:18px;color:var(--c)}
-label{display:block;font-size:12px;font-weight:700;margin:8px 0 3px}
-input,select,textarea{width:100%;padding:9px;border:1px solid #c9c4b3;border-radius:4px;font:inherit}
-.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:0 12px}
-.r{display:flex;gap:8px;flex-wrap:wrap;align-items:end}.r>*{flex:1;min-width:120px}
-button.b{background:var(--c);color:#fff;border:0;border-radius:4px;padding:10px 14px;font:700 14px Georgia,serif;cursor:pointer}
-button.o{background:var(--a);color:#222}button.x{background:#b3402f;padding:6px 10px}
-table.l{width:100%;border-collapse:collapse}.l td,.l th{padding:6px;border-bottom:1px solid #e6e2d4;text-align:left}
-.l input{padding:6px}.n{max-width:72px;text-align:center}.sc{overflow-x:auto}
-footer{text-align:center;padding:18px;font-size:13px;color:#555}
-.ok{color:var(--c);font-weight:700;margin-top:8px}
+*{box-sizing:border-box}body{margin:0;font-family:Segoe UI,Arial,sans-serif;background:#f1f5f2;color:#1d2b24}
+header{background:linear-gradient(135deg,#1f5a3d,#2f7d57);color:#fff;padding:18px 16px;text-align:center}
+header h1{margin:0;font-size:24px}header p{margin:6px auto 0;max-width:620px;font-size:14px;opacity:.92}
+nav{display:flex;gap:6px;overflow-x:auto;padding:10px;background:#fff;position:sticky;top:0;z-index:5;box-shadow:0 1px 4px #0002}
+nav button{flex:1;min-width:92px;border:0;background:#e6efe9;color:#1f5a3d;padding:10px;border-radius:8px;font-weight:600;cursor:pointer}
+nav button.on{background:#1f5a3d;color:#fff}
+main{max-width:980px;margin:14px auto;padding:0 12px}
+section{display:none;background:#fff;border-radius:12px;padding:16px;box-shadow:0 1px 6px #0001}section.on{display:block}
+h2{margin:0 0 12px;font-size:18px;color:#1f5a3d}
+label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}
+input,select{width:100%;padding:9px;border:1px solid #c5d3ca;border-radius:8px;font-size:14px;background:#fff}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0 14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}.row>*{flex:1;min-width:110px}
+.btn{background:#1f5a3d;color:#fff;border:0;padding:11px 16px;border-radius:8px;font-weight:700;cursor:pointer;font-size:14px;width:auto}
+.btn.s{background:#c9a24a;color:#1d2b24}.btn.x{background:#b33a3a;padding:6px 10px}
+table.l{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}
+table.l td,table.l th{border-bottom:1px solid #e1e9e4;padding:6px;text-align:left}
+table.l input{padding:6px;text-align:center}
+.ok{color:#1f7a45;font-weight:700;margin-left:10px}.hint{font-size:12px;color:#5d6e65}
+.sw{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.sw button{border:3px solid transparent;border-radius:8px;padding:8px 10px;color:#fff;font-weight:700;cursor:pointer}
+.sw button.on{border-color:#222}
+#pv{overflow:hidden;border:1px solid #d5ddd8;border-radius:8px;margin-top:12px;background:#fff}
+.pn{display:flex;justify-content:space-between;gap:10px;margin-top:22px;padding-top:14px;border-top:1px solid #e1e9e4}
+.pn .btn{min-width:130px}
+footer{text-align:center;font-size:13px;color:#4d5f55;padding:18px}
 /* Bulletin */
-.pg{background:#fff;border:2px solid var(--c);padding:10px;margin:0 auto 14px;max-width:1060px;font:11px Arial,sans-serif;color:#111;overflow-x:auto}
-.hd{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center}
-.hd img{height:62px}.hd .rt{text-align:right}
-.tl{display:flex;justify-content:space-between;align-items:center;margin:8px 0}
-.tl h3{margin:0;font-size:19px;color:var(--c);letter-spacing:1px}
-.tl span{background:var(--c);color:#fff;padding:3px 10px;font-weight:700}
-.bt{width:100%;min-width:780px;border-collapse:collapse;text-align:center}
-.bt td,.bt th{border:1px solid var(--c);padding:3px 2px}
-.bt th{background:var(--l);color:var(--c)}.bt td.m{text-align:left}
-.bt tr.tt td{background:var(--l);font-weight:700}
-.bb{display:grid;grid-template-columns:1fr 1fr 1fr;min-width:780px;border:1px solid var(--c);border-top:0}
-.bb>div{padding:6px;border-right:1px solid var(--c);line-height:1.9}.bb>div:last-child{border:0}
-.m1{--c:#1f6b4a;--l:#e8f3ec;--a:#c9a227}.m2{--c:#8a1f3d;--l:#f8e9ee;--a:#d4a017}.m3{--c:#5b3a8c;--l:#efe9f7;--a:#e0a82e}.m4{--c:#c2561a;--l:#fdeee3;--a:#2f6f4f}.m5{--c:#6b4a2b;--l:#f1e7d2;--a:#2f7d5a}
-.m6{--c:#b0457a;--l:#fbeaf2;--a:#3a7d5c}.m7{--c:#0f766e;--l:#e3f4f2;--a:#0f766e}.m8{--c:#222;--l:#f3ecd2;--a:#b8912f}.m9{--c:#006a4e;--l:#fff6cc;--a:#d21034}.m10{--c:#0f766e;--l:#ece7fb;--a:#7c3aed}
-.pg.m2 .hd{background:var(--c);padding:8px;border-radius:6px}.pg.m2 .hd *{color:#fff!important}
-.pg.m3{border-radius:14px;border-width:3px}.pg.m3 .bt td,.pg.m3 .bt th{border:0;border-bottom:1px solid #ddd}.pg.m3 .bt th{background:var(--c);color:#fff}.pg.m3 .bt tr:nth-child(even) td{background:color-mix(in srgb,var(--l) 70%,transparent)}
-.pg.m4{border:5px double var(--c);font-family:Georgia,serif}.pg.m4 .bt th{background:var(--c);color:#fff}
-.pg.m5{background-color:#fbf6ea!important;font-family:Georgia,serif;border-style:dashed}.pg.m5 .bt td,.pg.m5 .bt th{border-style:dashed}
-.pg.m6{background-color:#f9d9e6!important}.pg.m6 .bt th{background:rgba(255,255,255,.6)}
-.pg.m7{border:0;border-left:10px solid var(--c)}.pg.m7 .bt td,.pg.m7 .bt th{border:0;border-bottom:1px solid var(--c)}.pg.m7 .bt th{background:none;text-transform:uppercase;font-size:9px}.pg.m7 .tl h3{font-weight:300;letter-spacing:4px}
-.pg.m8{border-color:var(--a)}.pg.m8 .bt th{background:#222;color:var(--a)}.pg.m8 .tl span{background:var(--a);color:#111}.pg.m8 .bt td,.pg.m8 .bt th{border-color:#bbb}
-.pg.m9::before{content:"";display:block;height:9px;margin:-10px -10px 8px;background:linear-gradient(90deg,#006a4e 33%,#ffce00 33% 66%,#d21034 66%);flex:none}
-.pg.m10 .hd{background:linear-gradient(90deg,var(--c),var(--a));padding:8px;border-radius:8px}.pg.m10 .hd *{color:#fff!important}.pg.m10{border-radius:10px}
-.md{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:10px}
-.mk{position:relative;height:96px;border:2px solid var(--c);background:#fff;padding:5px;cursor:pointer;border-radius:4px}.mk i{display:block;height:16px;background:var(--c);margin-bottom:5px}.mk b{display:block;height:6px;background:var(--l);margin:4px 0}
-.mk span{position:absolute;bottom:3px;left:5px;font:700 11px Arial,sans-serif;color:#333}.mk.m5{background:#fbf6ea}.mk.m6{background:#f9d9e6}.mk.sel{box-shadow:0 0 0 3px #1d2b24}
-.tw{overflow-x:auto}
-.cap .pg{margin:0;max-width:none;overflow:hidden;box-shadow:none}.cap .pg.bl{height:100%;display:flex;flex-direction:column;font-size:var(--fs,12px)}.cap .pg.bl .tw{flex:1;min-height:0;overflow:visible}.cap .pg.bl .bt{height:100%;min-width:0}.cap .bb{min-width:0;flex:none}.cap .pg.bl .bb>div{line-height:1.6}.cap .pg:not(.bl){font-size:12px}
-@page{size:A4 landscape;margin:8mm}
-#pr{display:none;position:fixed;inset:0;background:#bbb;overflow:auto;z-index:50;padding:8px}
-.tb{position:sticky;top:0;display:flex;gap:8px;padding:6px;justify-content:center;z-index:2}
-@media print{html,body{background:#fff!important;height:auto;margin:0}header,nav,main,footer{display:none!important}#pr{position:static;background:#fff;padding:0;overflow:visible}.tb{display:none!important}
-.pg{margin:0;max-width:none;overflow:visible;box-shadow:none;page-break-after:always;font-size:12px}.pg:last-child{page-break-after:auto}
-.pg .bt,.pg .bb{min-width:0}.pg.bl{height:190mm;display:flex;flex-direction:column}.pg.bl .tw{flex:1;min-height:0;overflow:visible}.pg.bl .bt{height:100%}.pg.bl .bb{flex:none}tr{page-break-inside:avoid}
-*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+.bul{width:1100px;background:#fff;padding:12px 14px;border:2px solid var(--c);font-family:Arial,sans-serif;font-size:11px;color:#111;position:relative;line-height:1.25}
+.bul .wm{position:absolute;inset:0;pointer-events:none}
+.bul>*{position:relative}.bul>.wm{position:absolute}
+.bh{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.bh .a{width:30%;font-size:11px}.bh .a b{font-size:14px;color:var(--c)}
+.bh .m{width:40%;text-align:center}.bh .m img{max-height:62px;max-width:150px}.bh .m i{display:block;font-size:11px}
+.bh .r{width:30%;text-align:right}
+.bt{display:flex;align-items:center;justify-content:space-between;margin:4px 0}
+.bt h3{margin:0;color:var(--c);font-size:20px;letter-spacing:1px}
+.bt:before{content:"";width:26px;height:6px;background:var(--c)}
+table.b{width:100%;border-collapse:collapse;margin-top:4px}
+table.b th,table.b td{border:1px solid #222;padding:1px 4px;height:19px;text-align:center}
+table.b th{background:var(--l);color:var(--c);font-size:10.5px;padding:2px 3px}
+table.b td.t{text-align:left}table.b td.k{font-weight:700}
+table.b tr.tot td{background:var(--l);font-weight:700}
+.bf{display:grid;grid-template-columns:1fr 1fr 1fr;border:1px solid #222;border-top:0;font-size:11px}
+.bf>div{padding:5px 8px;border-right:1px solid #222;line-height:1.7}.bf>div:last-child{border:0}
+@media(max-width:600px){nav button{min-width:80px;font-size:12px}}
 </style></head><body>
-<header><h1>Mon Prof</h1><p>Gérez vos élèves, saisissez les notes et éditez des bulletins prêts à imprimer</p></header>
-<nav><button onclick="go(0)">1. Établissement</button><button onclick="go(1)">2. Élèves</button><button onclick="go(2)">3. Matières</button><button onclick="go(3)">4. Notes</button><button onclick="go(4)">5. Modèle et PDF</button></nav>
-<main id="v"></main>
-<footer>Mon Prof · Contact : <a href="tel:+22893808038">+228 93808038</a></footer>
-<div id="pr"><div class="tb"><button class="b" onclick="window.print()">🖨 Imprimer</button><button class="b o" id="dlb" onclick="dl()">⬇ Télécharger le PDF</button><button class="b x" onclick="$('#pr').style.display='none'">Fermer</button></div><div id="pb"></div></div>
-<script>
-const $=s=>document.querySelector(s),K='monprof_v1',J=a=>a.join('');
-let S=JSON.parse(localStorage.getItem(K)||'null')||{sc:{bar:20,theme:'v',trim:'1er Trimestre'},st:[],su:[],no:{}};
-const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){alert('Stockage plein : utilisez un logo plus léger.')}};
-const uid=()=>Math.random().toString(36).slice(2,8);
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const TH={v:['Vert et or','#1f6b4a','#e8f3ec','#c9a227'],b:['Bordeaux','#8a1f3d','#f8e9ee','#d4a017'],p:['Violet','#5b3a8c','#efe9f7','#e0a82e'],o:['Orange','#c2561a','#fdeee3','#2f6f4f'],m:['Brun','#6b4a2b','#f3ece3','#2f7d5a'],r:['Rose','#b0457a','#fbeaf2','#3a7d5c']};
-const th=()=>{};const MD=[['m1','B1 Classique'],['m2','B2 Bordeaux'],['m3','B3 Moderne'],['m4','B4 Cadre'],['m5','B5 Papier'],['m6','B6 Rose'],['m7','B7 Minimal'],['m8','B8 Noir et or'],['m9','B9 Togo'],['m10','B10 Dégradé']];
-const FM={a4l:['A4 paysage','A4 landscape',193,12],a4p:['A4 portrait','A4 portrait',280,10],a5l:['A5 paysage','A5 landscape',131,9],a5p:['A5 portrait','A5 portrait',193,8]};
-function setFmt(){const m=FM[S.sc.fmt||'a4l'];let e=$('#pgst');if(!e){e=document.createElement('style');e.id='pgst';document.head.appendChild(e)}e.textContent=`@page{size:${m[1]};margin:0}@media print{.pg{margin:8mm}.pg.bl{height:${m[2]}mm;overflow:hidden;font-size:var(--fs,${m[3]}px)}.pg:not(.bl){font-size:${m[3]}px}.pg.bl .bb>div{line-height:1.6}}`}
-let T0=0,cs='',LAST='';
-const go=i=>{T0=i;render()};
-function render(){document.querySelectorAll('nav button').forEach((b,i)=>b.classList.toggle('on',i==T0));th();$('#v').innerHTML=[vE,vS,vM,vN,vB][T0]()+`<div class=r style="margin-top:6px">${T0?`<button class=b onclick="go(${T0-1})">← Précédent</button>`:''}${T0<4?`<button class="b o" onclick="go(${T0+1});scrollTo(0,0)">Suivant →</button>`:''}</div>`}
-/* calculs */
-const num=v=>v===''||v==null||isNaN(v)?null:+v;
-const avg=a=>{a=a.filter(x=>x!=null);return a.length?a.reduce((x,y)=>x+y,0)/a.length:null};
-const f=x=>x==null?'':(Math.round(x*100)/100).toString().replace('.',',');
-const rg=r=>r==null?'':r==1?'1er':r+'e';
-const appr=m=>{if(m==null)return'';const p=m/S.sc.bar*20;return p>=16?'Excellent':p>=14?'Très bien':p>=12?'Bien':p>=10?'Assez bien':p>=8?'Passable':'Insuffisant'};
-function calc(){const R={};
-S.st.forEach(s=>{let tot=0,co=0,d={};S.su.forEach(u=>{const n=(S.no[u.id]||{})[s.id]||[],cl=avg(n.slice(0,3).map(num)),cp=num(n[3]),mt=cl!=null&&cp!=null?(cl+cp)/2:(cl??cp);d[u.id]={n,cl,cp,mt};if(mt!=null){tot+=mt*u.coef;co+=+u.coef}});R[s.id]={d,tot,co,moy:co?tot/co:null}});
-S.su.forEach(u=>{const v=S.st.map(s=>R[s.id].d[u.id].mt);S.st.forEach(s=>{const x=R[s.id].d[u.id];x.rg=x.mt==null?null:1+v.filter(z=>z!=null&&z>x.mt+1e-9).length})});
-const mv=S.st.map(s=>R[s.id].moy);S.st.forEach(s=>{const m=R[s.id].moy;R[s.id].rg=m==null?null:1+mv.filter(z=>z!=null&&z>m+1e-9).length});return R}
-/* vues */
-const vE=()=>{const c=S.sc,F=[['name',"Nom de l'établissement"],['cycle',"Cycle (ex. Cycle d'observation)"],['devise','Devise (facultatif)'],['classe','Classe'],['an','Année scolaire'],['ens','Chargé de classe (enseignant)'],['ct',"Contact de l'établissement (facultatif)"]];
-return `<div class=card><h2>Établissement</h2><div class=g>${J(F.map(([k,l])=>`<div><label>${l}</label><input value="${esc(c[k])}" oninput="S.sc.${k}=this.value;save()"></div>`))}
-<div><label>Trimestre</label><select onchange="S.sc.trim=this.value;save()">${J(['1er Trimestre','2e Trimestre','3e Trimestre'].map(t=>`<option ${c.trim==t?'selected':''}>${t}</option>`))}</select></div>
-<div><label>Barème des notes (sur…)</label><input type=number min=1 value="${c.bar}" oninput="S.sc.bar=+this.value||20;save()"></div>
+<header><h1>🎓 Mon Prof</h1><p>Créez vos bulletins de notes et le classement de votre classe en quelques minutes : renseignez les informations, saisissez les notes, puis téléchargez les PDF.</p></header>
+<nav id="nav"></nav>
+<main>
+<section id="s0"><h2>1. Établissement et classe</h2>
+<div class="g">
+<div><label>Nom de l'établissement</label><input id="school"></div>
+<div><label>Devise (facultatif)</label><input id="motto" placeholder="Travail – Liberté – Égalité"></div>
+<div><label>Contact de l'établissement (facultatif)</label><input id="contact"></div>
+<div><label>Classe</label><input id="cls" placeholder="3ème"></div>
+<div><label>Chargé de classe (enseignant)</label><input id="teacher"></div>
+<div><label>Période</label><select id="period"><option>1er Trimestre</option><option>2e Trimestre</option><option>3e Trimestre</option><option>1er Semestre</option><option>2e Semestre</option></select></div>
+<div><label>Année scolaire</label><input id="year" placeholder="2026-2027"></div>
+<div><label>Barème (notes sur…)</label><input id="scale" type="number" min="1" value="20"></div>
+<div><label>Logo (facultatif)</label><input id="logo" type="file" accept="image/*"></div>
+</div></section>
 
-<div><label>Logo (facultatif)</label><input type=file accept="image/*" onchange="logo(this)"></div></div>
-${c.logo?`<p><img src="${c.logo}" height=50> <button class="b x" onclick="delete S.sc.logo;save();render()">Retirer le logo</button></p>`:''}</div>`};
-const vS=()=>`<div class=card><h2>Ajouter un élève</h2><div class=r><div><label>Nom et prénoms</label><input id=sn></div><div><label>Sexe</label><select id=sx><option>M<option>F</select></div><button class=b onclick=addS()>Ajouter</button></div>
-<label>Ou coller une liste (un élève par ligne)</label><textarea id=bl rows=3></textarea><button class="b o" style="margin-top:8px" onclick=bulk()>Importer la liste</button></div>
-<div class=card><h2>Élèves (${S.st.length})</h2><div class=sc><table class=l>${J(S.st.map((s,i)=>`<tr><td>${i+1}<td>${esc(s.name)}<td>${s.sx}<td><button class="b x" onclick="del('st',${i})">×</button></tr>`))}</table></div></div>`;
-const vM=()=>`<div class=card><h2>Ajouter une matière</h2><div class=r><div><label>Matière</label><input id=mn></div><div><label>Coef.</label><input id=mc type=number value=1 min=0 step=any></div><div><label>Professeur (facultatif)</label><input id=mp></div><button class=b onclick=addM()>Ajouter</button></div>
-<button class="b o" style="margin-top:10px" onclick=std()>Charger les matières du bulletin type (16)</button></div>
-<div class=card><h2>Matières (${S.su.length})</h2><div class=sc><table class=l><tr><th>Matière<th>Coef.<th>Professeur<th></tr>${J(S.su.map((u,i)=>`<tr><td>${esc(u.name)}<td><input class=n type=number step=any value="${u.coef}" oninput="S.su[${i}].coef=+this.value||0;save()"><td><input value="${esc(u.prof)}" oninput="S.su[${i}].prof=this.value;save()"><td><button class="b x" onclick="del('su',${i})">×</button></tr>`))}</table></div></div>`;
-const vN=()=>{if(!S.su.length||!S.st.length)return`<div class=card>Ajoutez d'abord des élèves et des matières.</div>`;
-if(!S.su.find(u=>u.id==cs))cs=S.su[0].id;const N=S.no[cs]||{};
-return `<div class=card><h2>Saisie des notes</h2><label>Matière</label><select onchange="cs=this.value;render()">${J(S.su.map(x=>`<option value=${x.id} ${x.id==cs?'selected':''}>${esc(x.name)} (coef ${x.coef})</option>`))}</select>
-<p style="font-size:12px">Notes sur ${S.sc.bar}. Les notes 1 à 3 donnent la moyenne de classe ; la 4ᵉ est la composition.</p>
-<div class=sc><table class=l><tr><th>Élève<th>1ʳᵉ<th>2ᵉ<th>3ᵉ<th>4ᵉ</tr>${J(S.st.map(s=>`<tr><td>${esc(s.name)}${J([0,1,2,3].map(i=>`<td><input class=n type=number step=any min=0 max=${S.sc.bar} data-s=${s.id} data-i=${i} value="${(N[s.id]||[])[i]??''}">`))}</tr>`))}</table></div>
-<button class=b style="margin-top:12px;width:100%" onclick=valid()>✓ Valider les notes</button><div id=msg class=ok></div></div>`};
-const vB=()=>`<div class=card><h2>Choisissez le modèle du bulletin</h2><div class=md>${J(MD.map(([k,n])=>`<div class="mk ${k} ${(S.sc.model||'m1')==k?'sel':''}" onclick="S.sc.model='${k}';save();render()"><i></i><b></b><b></b><b></b><span>${n}</span></div>`))}</div><h2 style="margin-top:16px">Bulletins et classement</h2><label>Élève</label><select id=bs>${J(S.st.map(s=>`<option value=${s.id}>${esc(s.name)}`))}</select>
-<label>Format d'impression</label><select onchange="S.sc.fmt=this.value;save();setFmt()">${J(Object.entries(FM).map(([k,m])=>`<option value=${k} ${(S.sc.fmt||'a4l')==k?'selected':''}>${m[0]}`))}</select><div class=r style="margin-top:10px"><button class=b onclick=show(1)>Bulletin de l'élève</button><button class="b o" onclick=show(2)>Tous les bulletins</button><button class=b onclick=show(3)>Classement général</button></div></div>`;
-/* actions */
-function addS(){const n=$('#sn').value.trim();if(!n)return;S.st.push({id:uid(),name:n,sx:$('#sx').value});save();render()}
-function bulk(){$('#bl').value.split('\n').map(x=>x.trim()).filter(Boolean).forEach(n=>S.st.push({id:uid(),name:n,sx:''}));save();render()}
-function addM(){const n=$('#mn').value.trim();if(!n)return;S.su.push({id:uid(),name:n,coef:+$('#mc').value||1,prof:$('#mp').value.trim()});save();render()}
-function std(){['Comp. Française','Dictée et Questions','Lecture exp. - Récit','Histoire-Géo','Anglais','SVT','Sciences Phys.','Technologie','Mathématiques','ECM','Educ. Phys. Sport','Langue Nationale','Informatique','Dessin','Ens. Ménager','Agriculture'].forEach(n=>{if(!S.su.find(u=>u.name==n))S.su.push({id:uid(),name:n,coef:1,prof:''})});save();render()}
-function del(k,i){if(!confirm('Supprimer ?'))return;const id=S[k][i].id;S[k].splice(i,1);if(k=='su')delete S.no[id];else Object.values(S.no).forEach(m=>delete m[id]);save();render()}
-function valid(){const N=S.no[cs]=S.no[cs]||{};let bad=0;document.querySelectorAll('.n[data-s]').forEach(e=>{const s=e.dataset.s,i=+e.dataset.i;N[s]=N[s]||['','','',''];let v=e.value.trim();if(v!==''){v=+v;if(isNaN(v)||v<0||v>S.sc.bar){bad++;e.style.borderColor='red';return}}e.style.borderColor='';N[s][i]=v});save();$('#msg').textContent=bad?bad+' note(s) invalide(s) non enregistrée(s)':'✓ Notes enregistrées'}
-function logo(i){const fl=i.files[0];if(!fl)return;const r=new FileReader;r.onload=()=>{const im=new Image;im.onload=()=>{const k=Math.min(1,500/im.height),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);S.sc.logo=c.toDataURL('image/png');save();render()};im.src=r.result};r.readAsDataURL(fl)}
-/* documents */
-const wm=()=>{const t=esc((S.sc.name||'Mon Prof').toUpperCase()),svg=`<svg xmlns="http://www.w3.org/2000/svg" width="300" height="150"><text x="150" y="75" text-anchor="middle" transform="rotate(-25 150 75)" font-family="Arial" font-size="15" font-weight="bold" fill="#000" fill-opacity=".06">${t}</text></svg>`,u=x=>`url('data:image/svg+xml,${encodeURIComponent(x)}')`;
-const lg=S.sc.logo?`<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="100" height="100" viewBox="0 0 100 100"><image xlink:href="${S.sc.logo}" width="100" height="100" preserveAspectRatio="xMidYMid meet" opacity=".09"/></svg>`:'';
-return `background-color:#fff;background-image:${lg?u(lg)+',':''}${u(svg)};background-repeat:${lg?'no-repeat,':''}repeat;background-position:${lg?'center,':''}0 0;background-size:${lg?'72% 72%,':''}300px 150px`};
-const head=()=>{const c=S.sc;return `<div class=hd><div><b style="font-size:14px;color:var(--c)">${esc(c.name)}</b><br>${esc(c.ct)}</div><div style="text-align:center">${c.logo?`<img src="${c.logo}"><br>`:''}<i>${esc(c.devise)}</i></div><div class=rt><b>RÉPUBLIQUE TOGOLAISE</b><br>Travail – Liberté – Patrie<br>Classe : <b>${esc(c.classe)}</b> · Effectif : <b>${S.st.length}</b><br>${esc(c.trim)} · ${esc(c.an)}</div></div>`};
-function bul(s,i,R){const r=R[s.id],c=S.sc,fs=Math.max(6,FM[c.fmt||'a4l'][3]*Math.min(1,16/Math.max(S.su.length,1)));
-const rows=J(S.su.map(u=>{const x=r.d[u.id];return `<tr><td class=m>${esc(u.name)}<td>${u.coef}${J([0,1,2,3].map(k=>`<td>${f(num(x.n[k]))}`))}<td>${f(x.cl)}<td>${f(x.cp)}<td><b>${f(x.mt)}</b><td>${rg(x.rg)}<td class=m>${appr(x.mt)}<td class=m>${esc(u.prof)}<td style="min-width:60px"></tr>`}));
-return `<div class="pg bl ${S.sc.model||'m1'}" style="${wm()};--fs:${fs}px">${head()}<div class=tl><span>${esc(c.cycle||'')}</span><h3>BULLETIN DE NOTES</h3><b>N° d'ordre : ${i+1}</b></div>
-<p style="margin:4px 0 6px">Nom de l'élève : <b>${esc(s.name)}</b> &nbsp; Sexe : <b>${s.sx}</b></p>
-<div class=tw><table class=bt><tr><th rowspan=2>MATIÈRES<th rowspan=2>Coef.<th>1ʳᵉ Note<th>2ᵉ Note<th>3ᵉ Note<th>4ᵉ Note<th colspan=2>Moyennes<th rowspan=2>Moy. Tri.<th rowspan=2>Rang<th rowspan=2>Appréciations des professeurs<th rowspan=2>Nom des professeurs<th rowspan=2>Signatures</tr><tr><th colspan=4><th>Classe<th>Compo</tr>${rows}
-<tr class=tt><td class=m>TOTAL DES POINTS<td>${r.co}<td colspan=6><td>${f(r.tot)}<td>${rg(r.rg)}<td colspan=3></tr></table></div>
-<div class=bb><div>Moyenne du trimestre : <b>${f(r.moy)} / ${c.bar}</b><br>Rang : <b>${rg(r.rg)}</b> sur ${S.st.length}<br>Nombre de retards : ......<br>Nombre d'absences : ......<br><b>Signature et nom du Professeur titulaire</b><br>${esc(c.ens)}</div>
-<div><b>Décision et observation du conseil des professeurs</b><br>☐ Tableau d'honneur &nbsp; ☐ Félicitations<br>☐ Encouragements &nbsp; ☐ Avertissement &nbsp; ☐ Blâme<br>Décision de fin d'année : ☐ Passe en ........ ☐ Redouble la ........ ☐ Exclu(e)</div>
-<div><b>Observation du Chef de l'Établissement</b><br>...........................................<br>...........................................<br><br><b>Le Chef de l'Établissement</b></div></div></div>`}
-function clas(R){const L=S.st.map(s=>({s,r:R[s.id]})).sort((a,b)=>(a.r.rg??1e9)-(b.r.rg??1e9));
-return `<div class="pg ${S.sc.model||'m1'}" style="${wm()}">${head()}<div class=tl><h3>CLASSEMENT GÉNÉRAL</h3><b>Chargé de classe : ${esc(S.sc.ens)}</b></div><table class=bt style="min-width:0"><tr><th>Rang<th>Nom et prénoms<th>Sexe<th>Total des points<th>Moyenne /${S.sc.bar}<th>Appréciation</tr>${J(L.map(({s,r})=>`<tr><td>${rg(r.rg)}<td class=m>${esc(s.name)}<td>${s.sx}<td>${f(r.tot)}<td><b>${f(r.moy)}</b><td>${appr(r.moy)}</tr>`))}</table></div>`}
-function show(k){setFmt();if(!S.st.length||!S.su.length)return alert("Ajoutez d'abord des élèves et des matières.");th();const R=calc();let h;
-if(k==1){const id=$('#bs').value,i=S.st.findIndex(s=>s.id==id);h=bul(S.st[i],i,R)}else if(k==2)h=J(S.st.map((s,i)=>bul(s,i,R)));else h=clas(R);
-LAST=(['','Bulletin-'+(S.st.find(s=>s.id==$('#bs').value)||{}).name,'Bulletins-'+S.sc.classe,'Classement-'+S.sc.classe][k]||'bulletin').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\w-]+/g,'_');$('#pb').innerHTML=h;$('#pr').style.display='block'}
-const FD={a4l:[297,210,'a4','l'],a4p:[210,297,'a4','p'],a5l:[210,148,'a5','l'],a5p:[148,210,'a5','p']};
-const ld=u=>new Promise((ok,ko)=>{const e=document.createElement('script');e.src=u;e.onload=ok;e.onerror=ko;document.head.appendChild(e)});
-async function dl(){const b=$('#dlb'),t=b.textContent;b.disabled=true;b.textContent='Création du PDF…';
-try{if(!window.html2canvas)await ld('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');if(!window.jspdf)await ld('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
-const [W,H,fo,o]=FD[S.sc.fmt||'a4l'],pdf=new window.jspdf.jsPDF({orientation:o,unit:'mm',format:fo});let first=true;
-for(const pg of [...document.querySelectorAll('#pb .pg')]){const st=document.createElement('div');st.className='cap';st.style.cssText=`position:fixed;left:-99999px;top:0;width:${W}mm;padding:8mm;box-sizing:border-box;background:#fff;${pg.classList.contains('bl')?'height:'+H+'mm':''}`;st.appendChild(pg.cloneNode(true));document.body.appendChild(st);
-const cv=await html2canvas(st,{scale:2,backgroundColor:'#fff'});document.body.removeChild(st);const ph=Math.round(cv.width*H/W);
-for(let y=0;y<cv.height;y+=ph){const sc=document.createElement('canvas');sc.width=cv.width;sc.height=ph;const x=sc.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,sc.width,ph);x.drawImage(cv,0,y,cv.width,Math.min(ph,cv.height-y),0,0,cv.width,Math.min(ph,cv.height-y));if(!first)pdf.addPage();first=false;pdf.addImage(sc.toDataURL('image/jpeg',.95),'JPEG',0,0,W,H)}}
-pdf.save((LAST||'bulletin')+'.pdf')}catch(e){alert("Téléchargement impossible (connexion internet nécessaire). Utilisez « Imprimer » puis « Enregistrer en PDF ».")}
-b.disabled=false;b.textContent=t}
-render();
+<section id="s1"><h2>2. Élèves</h2>
+<div class="row"><div style="flex:3"><label>Nom et prénom</label><input id="sn"></div>
+<div><label>Sexe</label><select id="ss"><option>F</option><option>M</option></select></div>
+<button class="btn" onclick="addStu()">Ajouter</button></div>
+<p class="hint">Astuce : collez plusieurs noms (un par ligne) dans « Ajout rapide ».</p>
+<textarea id="bulk" rows="3" style="width:100%;border:1px solid #c5d3ca;border-radius:8px;padding:8px" placeholder="Ajout rapide : un nom par ligne (sexe F par défaut, ajoutez « ;M » pour un garçon)"></textarea>
+<button class="btn s" style="margin-top:6px" onclick="bulkAdd()">Ajouter la liste</button>
+<div id="stl"></div></section>
+
+<section id="s2"><h2>3. Matières</h2>
+<div class="row"><div style="flex:3"><label>Matière</label><input id="mn"></div>
+<div><label>Coef.</label><input id="mc" type="number" min="0.5" step="0.5" value="1"></div>
+<div style="flex:2"><label>Enseignant (facultatif)</label><input id="mt"></div>
+<button class="btn" onclick="addSub()">Ajouter</button></div>
+<div id="sul"></div></section>
+
+<section id="s3"><h2>4. Saisie des notes</h2>
+<label>Matière</label><select id="ns" onchange="drawNotes()"></select>
+<p class="hint">N1 à N3 : notes de classe (interrogations, devoirs). Compo : composition. Laissez vide si l'élève n'a pas de note.</p>
+<div id="nt"></div></section>
+
+<section id="s4"><h2>5. Résultats et téléchargement</h2>
+<label>Modèle de bulletin</label><div class="sw" id="sw"></div>
+<label>Élève</label><select id="ps" onchange="preview()"></select>
+<div class="row" style="margin-top:10px">
+<button class="btn" onclick="dlOne()">⬇ Bulletin de l'élève (PDF)</button>
+<button class="btn" onclick="dlAll()">⬇ Tous les bulletins (PDF)</button>
+<button class="btn s" onclick="dlRank()">⬇ Classement général (PDF)</button></div>
+<div id="msg" class="hint" style="margin-top:8px"></div>
+<div id="pv"></div></section>
+</main>
+<footer>Contact : +228 93808038</footer>
+
+<script>
+const PAL=[["#2f6f4f","#e3f1e9"],["#1f4e8c","#e4edf9"],["#8a2b3d","#f8e6ea"],["#6a3d9a","#efe6f8"],["#b5651d","#fbeedd"],["#0f766e","#dff3f1"],["#374151","#e8eaee"],["#a3841f","#f7f0d4"],["#be185d","#fce7f1"],["#3f6212","#ecf4d9"]];
+const $=id=>document.getElementById(id);
+const e=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let S={school:'',motto:'',contact:'',cls:'',teacher:'',period:'1er Trimestre',year:'',scale:20,logo:'',model:0,subjects:[],students:[],notes:{},nid:1};
+try{const d=JSON.parse(localStorage.getItem('monprof')||'null');if(d)S=Object.assign(S,d)}catch(x){}
+const save=()=>{try{localStorage.setItem('monprof',JSON.stringify(S))}catch(x){}};
+const num=v=>{if(v===''||v==null)return null;const n=parseFloat(String(v).replace(',','.'));return isNaN(n)?null:n};
+const r2=x=>Math.round(x*100)/100;
+const fmt=x=>x==null?'':String(r2(x)).replace('.',',');
+const rk=n=>n==null?'':n===1?'1er':n+'e';
+const ranks=a=>a.map(v=>v==null?null:1+a.filter(w=>w!=null&&r2(w)>r2(v)).length);
+
+/* Navigation */
+['Classe','Élèves','Matières','Notes','Résultats'].forEach((t,i)=>{const b=document.createElement('button');b.textContent=(i+1)+'. '+t;b.onclick=()=>go(i);$('nav').appendChild(b)});
+function go(i){document.querySelectorAll('section').forEach((s,j)=>s.classList.toggle('on',i===j));[...$('nav').children].forEach((b,j)=>b.classList.toggle('on',i===j));if(i===3)drawNotes();if(i===4)preview();window.scrollTo(0,0)}
+['school','motto','contact','cls','teacher','period','year','scale'].forEach(k=>{const el=$(k);el.value=S[k];el.oninput=()=>{S[k]=k==='scale'?(num(el.value)||20):el.value;save()}});
+$('logo').onchange=ev=>{const f=ev.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{S.logo=r.result;save()};r.readAsDataURL(f)};
+
+/* Élèves */
+function addStu(){const n=$('sn').value.trim();if(!n)return;S.students.push({id:S.nid++,n,s:$('ss').value});$('sn').value='';save();drawStu()}
+function bulkAdd(){$('bulk').value.split('\n').forEach(l=>{const p=l.split(';');const n=p[0].trim();if(n)S.students.push({id:S.nid++,n,s:(p[1]||'F').trim().toUpperCase()==='M'?'M':'F'})});$('bulk').value='';save();drawStu()}
+function delStu(id){if(!confirm('Supprimer cet élève et ses notes ?'))return;S.students=S.students.filter(s=>s.id!==id);for(const k in S.notes)delete S.notes[k][id];save();drawStu()}
+function drawStu(){$('stl').innerHTML='<table class="l">'+S.students.map((s,i)=>`<tr><td>${i+1}</td><td>${e(s.n)}</td><td>${s.s}</td><td style="text-align:right"><button class="btn x" onclick="delStu(${s.id})">✕</button></td></tr>`).join('')+'</table>'}
+
+/* Matières */
+function addSub(){const n=$('mn').value.trim();if(!n)return;S.subjects.push({id:S.nid++,n,c:num($('mc').value)||1,t:$('mt').value.trim()});$('mn').value='';$('mt').value='';$('mc').value=1;save();drawSub()}
+function delSub(id){if(!confirm('Supprimer cette matière et ses notes ?'))return;S.subjects=S.subjects.filter(s=>s.id!==id);delete S.notes[id];save();drawSub()}
+function drawSub(){$('sul').innerHTML='<table class="l">'+S.subjects.map(s=>`<tr><td>${e(s.n)}</td><td>Coef ${fmt(s.c)}</td><td>${e(s.t)}</td><td style="text-align:right"><button class="btn x" onclick="delSub(${s.id})">✕</button></td></tr>`).join('')+'</table>';
+ const cur=$('ns').value;$('ns').innerHTML=S.subjects.map(s=>`<option value="${s.id}">${e(s.n)}</option>`).join('');if(cur)$('ns').value=cur}
+
+/* Notes */
+function drawNotes(){const sid=$('ns').value;if(!sid||!S.students.length){$('nt').innerHTML='<p class="hint">Ajoutez d\'abord des élèves et des matières.</p>';return}
+ const N=S.notes[sid]||{};
+ $('nt').innerHTML='<table class="l"><tr><th>Élève</th><th>N1</th><th>N2</th><th>N3</th><th>Compo</th></tr>'+S.students.map(s=>{const a=N[s.id]||[];return `<tr><td>${e(s.n)}</td>`+[0,1,2,3].map(j=>`<td><input data-s="${s.id}" data-j="${j}" inputmode="decimal" value="${e(a[j]==null?'':a[j])}"></td>`).join('')+'</tr>'}).join('')+'</table><p><button class="btn" onclick="valid()">✔ Valider les notes</button><span id="ok" class="ok"></span></p>'}
+function valid(){const sid=$('ns').value,N={};document.querySelectorAll('#nt input').forEach(i=>{const s=i.dataset.s;(N[s]=N[s]||['','','',''])[i.dataset.j]=i.value.trim()});
+ const sc=S.scale;for(const s in N)for(const v of N[s]){const x=num(v);if(x!=null&&(x<0||x>sc)){alert('Une note dépasse le barème (0 à '+sc+'). Corrigez-la.');return}}
+ S.notes[sid]=N;save();$('ok').textContent='✔ Notes enregistrées';setTimeout(()=>{const o=$('ok');if(o)o.textContent=''},2500)}
+
+/* Calculs */
+function compute(){const subs=S.subjects;
+ const res=S.students.map(st=>{let tot=0,cs=0;const rows=subs.map(su=>{const a=(S.notes[su.id]||{})[st.id]||[];const ns=a.slice(0,3).map(num).filter(x=>x!=null);const cl=ns.length?ns.reduce((p,c)=>p+c,0)/ns.length:null;const cp=num(a[3]);const mt=cl!=null&&cp!=null?(cl+cp)/2:(cl!=null?cl:cp);if(mt!=null){tot+=mt*su.c;cs+=su.c}return{su,a,cl,cp,mt}});
+  return{st,rows,tot,cs,moy:cs?tot/cs:null}});
+ subs.forEach((su,i)=>{const r=ranks(res.map(x=>x.rows[i].mt));res.forEach((x,j)=>x.rows[i].rg=r[j])});
+ const r=ranks(res.map(x=>x.moy));res.forEach((x,j)=>x.rg=r[j]);return res}
+const appr=(m,sc)=>{if(m==null)return'';const v=m/sc*20;return v<8?'Insuffisant':v<10?'Passable':v<12?'Assez bien':v<14?'Bien':v<16?'Très bien':'Excellent'};
+
+/* Bulletin */
+function wm(){const t=e(S.school||'Mon Prof');const svg=`<svg xmlns='http://www.w3.org/2000/svg' width='200' height='95'><text x='100' y='52' text-anchor='middle' transform='rotate(-22 100 47)' font-family='Arial' font-weight='700' font-size='14' fill='#000' fill-opacity='.07'>${t}</text></svg>`;return `<div class="wm" style="background:url(&quot;data:image/svg+xml,${encodeURIComponent(svg)}&quot;)"></div>`}
+function bulletin(x,n){const [c,l]=PAL[S.model];const sc=S.scale;
+ const body=x.rows.map(r=>`<tr><td class="t">${e(r.su.n)}</td><td>${fmt(r.su.c)}</td>`+[0,1,2,3].map(j=>`<td>${e(r.a[j]==null?'':String(r.a[j]).replace('.',','))}</td>`).join('')+`<td>${fmt(r.cl)}</td><td>${fmt(r.cp)}</td><td class="k">${fmt(r.mt)}</td><td>${rk(r.rg)}</td><td class="t">${appr(r.mt,sc)}</td><td class="t">${e(r.su.t)}</td><td></td></tr>`).join('');
+ const cs=S.subjects.reduce((p,s)=>p+s.c,0);
+ return `<div class="bul" style="--c:${c};--l:${l}">${wm()}
+ <div class="bh"><div class="a"><b>${e(S.teacher)}</b><br>${e(S.contact)}</div>
+ <div class="m">${S.logo?`<img src="${S.logo}">`:`<b style="font-size:15px;color:${c}">${e(S.school)}</b>`}<i>${e(S.motto)}</i></div>
+ <div class="r"><b>RÉPUBLIQUE TOGOLAISE</b><br>Travail – Liberté – Patrie<br>Classe : <b>${e(S.cls)}</b> · Effectif : <b>${S.students.length}</b><br>${e(S.period)} · ${e(S.year)}</div></div>
+ <div class="bt"><h3>BULLETIN DE NOTES</h3><b>N° d'ordre : ${n}</b></div>
+ <div style="margin:3px 0">Nom de l'élève : <b>${e(x.st.n)}</b> &nbsp; Sexe : <b>${x.st.s}</b></div>
+ <table class="b"><thead><tr><th rowspan="2" style="width:130px">MATIÈRES</th><th rowspan="2">Coef.</th><th rowspan="2">1<sup>re</sup><br>Note</th><th rowspan="2">2<sup>e</sup><br>Note</th><th rowspan="2">3<sup>e</sup><br>Note</th><th rowspan="2">4<sup>e</sup><br>Note</th><th colspan="2">Moyennes</th><th rowspan="2">Moy.<br>Tri.</th><th rowspan="2">Rang</th><th rowspan="2" style="width:150px">Appréciations des professeurs</th><th rowspan="2" style="width:130px">Nom des professeurs</th><th rowspan="2" style="width:80px">Signatures</th></tr><tr><th>Classe</th><th>Compo</th></tr></thead>
+ <tbody>${body}<tr class="tot"><td class="t">TOTAL DES POINTS</td><td>${fmt(cs)}</td><td colspan="6"></td><td>${fmt(x.tot)}</td><td>${rk(x.rg)}</td><td colspan="3"></td></tr></tbody></table>
+ <div class="bf"><div>Moyenne du trimestre : <b>${fmt(x.moy)} / ${sc}</b><br>Rang : <b>${rk(x.rg)}</b> sur ${S.students.length}<br>Nombre de retards : ......<br>Nombre d'absences : ......<br><b>Signature et nom du Professeur titulaire</b><br>${e(S.teacher)}</div>
+ <div><b>Décision et observation du conseil des professeurs</b><br>☐ Tableau d'honneur ☐ Félicitations<br>☐ Encouragements ☐ Avertissement ☐ Blâme<br>Décision de fin d'année : ☐ Passe en ........ ☐<br>Redouble la ........ ☐ Exclu(e)</div>
+ <div><b>Observation du Chef de l'Établissement</b><br>..........................................<br>..........................................<br><br><b>Le Chef de l'Établissement</b></div></div></div>`}
+function rankPage(){const [c,l]=PAL[S.model];const R=compute().sort((a,b)=>(b.moy==null?-1:b.moy)-(a.moy==null?-1:a.moy));
+ return `<div class="bul" style="--c:${c};--l:${l};width:780px">${wm()}<div style="text-align:center"><b style="font-size:16px;color:${c}">${e(S.school)}</b><br>Classe : ${e(S.cls)} · ${e(S.period)} · ${e(S.year)}<h3 style="color:${c};margin:8px 0">CLASSEMENT GÉNÉRAL</h3></div>
+ <table class="b"><thead><tr><th>Rang</th><th>Nom et prénom</th><th>Sexe</th><th>Total des points</th><th>Moyenne / ${S.scale}</th><th>Appréciation</th></tr></thead><tbody>${R.map(x=>`<tr><td class="k">${rk(x.rg)}</td><td class="t">${e(x.st.n)}</td><td>${x.st.s}</td><td>${fmt(x.tot)}</td><td class="k">${fmt(x.moy)}</td><td>${appr(x.moy,S.scale)}</td></tr>`).join('')}</tbody></table><p style="margin-top:12px">Chargé de classe : <b>${e(S.teacher)}</b></p></div>`}
+
+/* Aperçu & modèles */
+$('sw').innerHTML=PAL.map((p,i)=>`<button style="background:${p[0]}" onclick="S.model=${i};save();preview()" data-i="${i}">B${i+1}</button>`).join('');
+function preview(){const ps=$('ps'),cur=ps.value;ps.innerHTML=S.students.map(s=>`<option value="${s.id}">${e(s.n)}</option>`).join('');if(cur)ps.value=cur;
+ [...$('sw').children].forEach((b,i)=>b.classList.toggle('on',i===S.model));
+ const all=compute(),i=all.findIndex(x=>x.st.id==ps.value);
+ if(i<0){$('pv').innerHTML='<p class="hint" style="padding:12px">Ajoutez des élèves, des matières et des notes pour voir le bulletin.</p>';return}
+ const w=$('pv').clientWidth||360,z=Math.min(1,w/1100);$('pv').style.height='';$('pv').innerHTML=`<div style="zoom:${z}">${bulletin(all[i],i+1)}</div>`}
+
+/* PDF (une seule page par bulletin, sans impression) */
+async function mk(htmls,name,land,fit){
+ if(!window.html2canvas||!window.jspdf){alert('Bibliothèques PDF non chargées : vérifiez votre connexion internet.');return}
+ $('msg').textContent='Génération du PDF…';
+ try{const pdf=new jspdf.jsPDF({orientation:land?'l':'p',unit:'mm',format:'a4'});const pw=pdf.internal.pageSize.getWidth(),ph=pdf.internal.pageSize.getHeight(),m=6;
+ for(let k=0;k<htmls.length;k++){const h=document.createElement('div');h.style.cssText='position:fixed;left:-99999px;top:0;background:#fff';h.innerHTML=htmls[k];document.body.appendChild(h);
+  const cv=await html2canvas(h.firstElementChild,{scale:2,backgroundColor:'#fff'});document.body.removeChild(h);
+  let w=pw-2*m,hh=cv.height*w/cv.width;const img=cv.toDataURL('image/jpeg',.95);
+  if(k>0)pdf.addPage();
+  if(fit){if(hh>ph-2*m){hh=ph-2*m;w=cv.width*hh/cv.height}pdf.addImage(img,'JPEG',(pw-w)/2,m,w,hh)}
+  else{const pgH=ph-2*m;for(let y=0,p=0;y<hh;y+=pgH,p++){if(p>0)pdf.addPage();pdf.addImage(img,'JPEG',m,m-y,w,hh);pdf.setFillColor(255,255,255);pdf.rect(0,0,pw,m,'F');pdf.rect(0,ph-m,pw,m,'F')}}}
+ const blob=pdf.output('blob'),url=URL.createObjectURL(blob);window._f=new File([blob],name,{type:'application/pdf'});
+ const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
+ const bs='display:inline-block;text-decoration:none;margin:4px 6px 0 0;';
+ $('msg').innerHTML=`✔ PDF prêt. S'il ne s'enregistre pas tout seul : <br><a class="btn s" style="${bs}" href="${url}" download="${e(name)}">💾 Enregistrer le PDF</a><a class="btn" style="${bs}" href="${url}" target="_blank">👁 Ouvrir</a>`+((navigator.canShare&&navigator.canShare({files:[window._f]}))?`<button class="btn" style="margin-top:4px" onclick="shareF()">📤 Partager / Enregistrer</button>`:'')}catch(x){$('msg').textContent='';alert('Erreur lors de la création du PDF : '+x.message)}}
+function shareF(){navigator.share({files:[window._f],title:window._f.name}).catch(()=>{})}
+function chk(){if(!S.students.length||!S.subjects.length){alert('Ajoutez au moins un élève et une matière.');return false}return true}
+function dlOne(){if(!chk())return;const all=compute(),i=all.findIndex(x=>x.st.id==$('ps').value);if(i<0)return;mk([bulletin(all[i],i+1)],'Bulletin_'+all[i].st.n.replace(/\s+/g,'_')+'.pdf',true,true)}
+function dlAll(){if(!chk())return;mk(compute().map((x,i)=>bulletin(x,i+1)),'Bulletins_'+(S.cls||'classe').replace(/\s+/g,'_')+'.pdf',true,true)}
+function dlRank(){if(!chk())return;mk([rankPage()],'Classement_'+(S.cls||'classe').replace(/\s+/g,'_')+'.pdf',false,false)}
+/* Boutons Précédent / Suivant en bas de chaque page */
+document.querySelectorAll('section').forEach((s,i,all)=>{const d=document.createElement('div');d.className='pn';
+ d.innerHTML=(i>0?`<button class="btn s" onclick="go(${i-1})">← Précédent</button>`:'<span></span>')+(i<all.length-1?`<button class="btn" onclick="go(${i+1})">Suivant →</button>`:'<span></span>');s.appendChild(d)});
+drawStu();drawSub();go(0);
 </script></body></html>
